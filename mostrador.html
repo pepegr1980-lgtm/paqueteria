@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POLLO FRITO — Panel Mostrador PC</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=yA7xXFquWB6KJXd8E5ZzgsfwWLWHgr2VG3oo2ysHOVUdwjQHS7jirfkBWke1jzCVYMOCW6JsujARWqCNjOUTnzltiHDzpDCIKXmqZpWV0awcd7cvg4ZkXCsOQjT9IdMPDymTEuf7yQwKhiNeZcd0oUGFlyByE3SmBh1nalKD5_jQn7xBVg5w5GUZOwBN33BCyP6TArPaD8C0msUWWJilfMJW2m9bXGbZ4ZhsmwmaCgh98sIwkyGdAeTVQiyniW-ewenaMAQbXs4mrqjab8QUJJmKJcVctaR7qRtY6QEdXhw" charset="UTF-8"></script><style>
+*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#F1F5F9;color:#1E293B}
+a{color:inherit}
+.topbar{background:#111827;color:#fff;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:20}
+.topbar h1{margin:0;font-size:22px;letter-spacing:.5px}.topbar p{margin:0;font-size:12px;opacity:.75}
+.pill{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;background:#1F2937}
+.pill.ok{background:#14532D;color:#BBF7D0}
+.layout{display:flex;min-height:calc(100vh - 64px)}
+.sidebar{width:240px;background:#fff;border-right:1px solid #E2E8F0;padding:20px 14px;position:sticky;top:64px;height:calc(100vh - 64px)}
+.sidebar h3{font-size:11px;letter-spacing:1px;color:#94A3B8;margin:18px 8px 8px;text-transform:uppercase}
+.navbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px;border:0;border-radius:10px;background:transparent;font-weight:700;font-size:15px;cursor:pointer;color:#334155}
+.navbtn.active{background:#B91C1C;color:#fff}
+.navbtn span.b{margin-left:auto;background:#FEE2E2;color:#B91C1C;padding:2px 8px;border-radius:999px;font-size:12px}
+.navbtn.active span.b{background:#fff;color:#B91C1C}
+.main{flex:1;padding:24px;max-width:1400px;margin:0 auto;width:100%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.stat{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-top:4px solid #E2E8F0}
+.stat small{color:#64748B;font-weight:700;letter-spacing:.5px;text-transform:uppercase;font-size:11px}
+.stat b{display:block;font-size:32px;margin-top:6px}
+.stat.nuevos{border-color:#F59E0B}.stat.prep{border-color:#2563EB}.stat.done{border-color:#16A34A}.stat.ventas{border-color:#B91C1C}
+.card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:18px}
+.card h2{margin:0 0 4px;font-size:18px}.card p.sub{margin:0 0 14px;color:#64748B;font-size:13px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+input,select{padding:11px 12px;border:1px solid #CBD5E1;border-radius:10px;font-size:14px;background:#fff}
+input{flex:1;min-width:180px}select{min-width:180px}
+.btn{padding:11px 16px;border:0;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer}
+.btn-red{background:#B91C1C;color:#fff}.btn-dark{background:#111827;color:#fff}.btn-green{background:#15803D;color:#fff}.btn-gray{background:#E2E8F0;color:#1E293B}.btn-sm{padding:8px 12px;font-size:13px}
+.kanban{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:start}
+.col{background:#F8FAFC;border-radius:12px;padding:12px;min-height:200px}
+.col h3{margin:4px 4px 12px;font-size:14px;display:flex;justify-content:space-between}
+.order{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-left:5px solid #F59E0B}
+.order.prep{border-color:#2563EB}.order.done{border-color:#16A34A;opacity:.85}
+.badge{display:inline-block;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800;background:#FEF3C7}
+.item{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #E2E8F0;font-size:14px}
+.rowbtn{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;padding:10px;border-bottom:2px solid #E2E8F0;color:#64748B;font-size:12px;text-transform:uppercase}td{padding:11px 10px;border-bottom:1px solid #F1F5F9;vertical-align:middle}
+.hidden{display:none}
+.ticket{max-width:340px;margin:auto;background:#fff;padding:18px;font-family:'Courier New',monospace;text-align:center;border:1px dashed #000}
+.ticket hr{border-top:1px dashed #000}
+.login{max-width:420px;margin:80px auto;background:#fff;border-radius:16px;padding:32px;box-shadow:0 10px 30px rgba(0,0,0,.12);text-align:center}
+.login h2{margin:0}.login p{color:#64748B}
+.msg{padding:12px;border-radius:10px;font-size:14px;margin-bottom:12px;display:none}
+.footer{text-align:center;padding:16px;color:#94A3B8;font-size:12px}
+@media(max-width:900px){.layout{display:block}.sidebar{width:100%;height:auto;position:static;display:flex;gap:8px;overflow:auto}.sidebar h3,.sidebar .hide-m{display:none}.navbtn{white-space:nowrap;width:auto}.kanban{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media print{body{background:#fff}.topbar,.sidebar,.stats,.no-print,.footer{display:none!important}.main{padding:0}.ticket{max-width:100%}}
+</style></head><body>
+<div class="topbar"><div><h1>🍗 POLLO FRITO <span style="font-weight:400;font-size:14px;opacity:.8">| Panel Mostrador</span></h1><p>Pedidos en vivo • Productos • Ticket — Solo para llevar</p></div><div style="text-align:right"><b id="clock"></b><br><span class="pill" id="estadoFB">○ Sin conexión</span></div></div>
+
+<div id="view-login"><div class="login"><div style="font-size:54px">👨‍🍳</div><h2>Mostrador</h2><p>Ingresa tu PIN para ver pedidos y productos.</p><input id="pin" type="password" placeholder="PIN" inputmode="numeric" style="width:100%;margin:12px 0"><button class="btn btn-red" style="width:100%" onclick="entrar()">ENTRAR A MOSTRADOR →</button><p style="font-size:12px">Panel para PC. El cliente pide desde su celular.</p></div></div>
+
+<div class="layout hidden" id="view-main">
+<aside class="sidebar">
+<h3>Operación</h3>
+<button class="navbtn active" id="nav-pedidos" onclick="showSection('pedidos')">📥 Pedidos <span class="b" id="pend">0</span></button>
+<button class="navbtn" id="nav-productos" onclick="showSection('productos')">📦 Productos <span class="b" id="totalProdBadge">0</span></button>
+<button class="navbtn" id="nav-ticket" onclick="showSection('ticket')">🧾 Ticket</button>
+<h3>Sistema</h3>
+<button class="navbtn" onclick="sonido()">🔔 Probar sonido</button>
+<button class="navbtn" onclick="probarFirebase()">🔌 Probar conexión</button>
+<button class="navbtn" onclick="limpiarTerminados()">🧹 Limpiar terminados</button>
+<button class="navbtn" onclick="location.reload()">↻ Recargar panel</button>
+<div class="hide-m" style="margin-top:20px;background:#FEF3C7;border-radius:12px;padding:14px;font-size:13px"><b>💡 Tip</b><br>Deja esta ventana abierta en la PC. Los pedidos del cliente llegan solos con sonido.</div>
+</aside>
+
+<main class="main">
+<div class="stats">
+<div class="stat nuevos"><small>Nuevos</small><b id="stNuevos">0</b></div>
+<div class="stat prep"><small>En preparación</small><b id="stPrep">0</b></div>
+<div class="stat done"><small>Terminados</small><b id="stDone">0</b></div>
+<div class="stat ventas"><small>Ventas de hoy</small><b id="stVentas">$0.00</b></div>
+</div>
+<div id="msgFB" class="msg"></div>
+
+<section id="sec-pedidos">
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><h2>📥 Pedidos de clientes</h2><p class="sub">Arrastra el flujo: Nuevo → En preparación → Terminado. Total hoy: <b id="totalPed">0</b> pedidos.</p></div><input id="buscarPedido" placeholder="🔍 Buscar por nombre o # de pedido..." oninput="renderOrders()" style="max-width:320px"></div>
+<div class="kanban">
+<div class="col"><h3>🟡 NUEVO <span id="cNuevos">0</span></h3><div id="colNuevo"></div></div>
+<div class="col"><h3>🔵 EN PREPARACIÓN <span id="cPrep">0</span></h3><div id="colPrep"></div></div>
+<div class="col"><h3>🟢 TERMINADO <span id="cDone">0</span></h3><div id="colDone"></div></div>
+</div>
+<p id="noOrders" style="text-align:center;color:#94A3B8;padding:20px">Sin pedidos por el momento.</p>
+</div>
+</section>
+
+<section id="sec-productos" class="hidden">
+<div class="card"><h2>📦 Agregar / Editar producto</h2><p class="sub">Se guarda en Firebase y aparece al instante en el celular del cliente.</p>
+<div class="toolbar"><input id="np_nombre" placeholder="Nombre del producto *"><select id="np_cat"><option>Pollo Frito</option><option>Tiras</option><option>Sopa</option><option>Fría</option><option>Ensalada</option><option>Otro</option></select><input id="np_precio" type="number" inputmode="decimal" placeholder="Precio $ *"></div>
+<div class="toolbar"><input id="np_desc" placeholder="Descripción (opcional)"><select id="np_emoji"><option>🍗</option><option>🍟</option><option>🍲</option><option>🥗</option><option>🥤</option><option>💧</option><option>🌶️</option><option>🍖</option><option>⭐</option></select><button class="btn btn-green" onclick="guardarProducto()">💾 GUARDAR PRODUCTO</button><button class="btn btn-gray" onclick="limpiarFormProd()">Limpiar</button></div>
+</div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>📋 Catálogo en Firebase (<span id="totalProd">0</span>)</h2><input id="buscarProd" placeholder="🔍 Buscar producto..." oninput="renderListaProd()" style="max-width:280px"></div>
+<table><thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th style="text-align:right">Acciones</th></tr></thead><tbody id="listaProd"></tbody></table>
+</div>
+</section>
+
+<section id="sec-ticket" class="hidden">
+<div class="card"><h2>🧾 Ticket</h2><p class="sub">Selecciona un pedido con “Ticket” y aquí aparece listo para imprimir.</p>
+<div class="ticket" id="ticketBox"><p>Sin ticket todavía.<br>Elige un pedido y toca 🖨️ Ticket.</p></div>
+<div style="max-width:340px;margin:16px auto 0;display:flex;gap:10px" class="no-print"><button class="btn btn-dark" style="flex:1" onclick="window.print()">🖨️ IMPRIMIR</button><button class="btn btn-gray" style="flex:1" onclick="descargarTicket()">⬇️ Descargar</button></div>
+</div>
+</section>
+
+<div class="footer">STUDIO24 BY JOE RODRIGUEZ • Panel Mostrador PC • Firebase conectado</div>
+</main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+let db=null;
+function initFB(){
+  try{
+    let cfg=FIREBASE_CONFIG;
+    if(cfg && cfg.apiKey && cfg.apiKey!=="TU_API_KEY_AQUI" && cfg.databaseURL && cfg.databaseURL.indexOf("TU-PROYECTO")<0){
+      if(!firebase.apps.length) firebase.initializeApp(cfg);
+      db=firebase.database();
+      let st=document.getElementById('estadoFB'); if(st){st.textContent="● Firebase conectado"; st.classList.add('ok');}
+      return true;
+    }
+  }catch(e){ mostrarError('No se pudo conectar: '+(e.message||e)); }
+  let st=document.getElementById('estadoFB'); if(st) st.textContent="○ Sin conexión";
+  return false;
+}
+function mostrarError(msg){ let el=document.getElementById('msgFB'); el.style.display='block'; el.style.background='#FEE2E2'; el.innerHTML='⚠️ '+msg; }
+function mostrarOk(msg){ let el=document.getElementById('msgFB'); el.style.display='block'; el.style.background='#DCFCE7'; el.innerHTML='✅ '+msg; }
+async function probarFirebase(){
+  try{
+    if(typeof firebase==='undefined') throw new Error('SDK no cargó (abre desde Archivos con internet)');
+    if(!db) initFB(); if(!db) throw new Error('No se pudo iniciar Firebase');
+    let s=await db.ref('pollo/menu').once('value');
+    mostrarOk('Conexión OK. Productos en Firebase: '+(s.val()? (Array.isArray(s.val())?s.val().length:Object.keys(s.val()).length):0));
+  }catch(e){
+    let msg=''+(e.message||e);
+    if(msg.indexOf('PERMISSION_DENIED')>=0||msg.indexOf('Permission denied')>=0) msg='PERMISO DENEGADO. En Firebase > Realtime Database > Rules pon { ".read": true, ".write": true } y dale Publicar.';
+    mostrarError(msg);
+  }
+}
+function money(n){return '$'+Number(n||0).toFixed(2)}
+function sonido(){try{let c=new (window.AudioContext||window.webkitAudioContext)();let o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;o.start();g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.6)}catch(e){}}
+</script>
+<script>
+// ===== CONFIG FIREBASE - NO SE MUESTRA EN PANTALLA =====
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyC4FVokHFRbbTc4rBifNyt5bvOX2CuzkWw",
+  authDomain: "calificaciones-9f753.firebaseapp.com",
+  databaseURL: "https://calificaciones-9f753-default-rtdb.firebaseio.com",
+  projectId: "calificaciones-9f753",
+  storageBucket: "calificaciones-9f753.firebasestorage.app",
+  messagingSenderId: "907008005737",
+  appId: "1:907008005737:web:3069998b0bad883cc574f8"
+};
+const PIN_MOSTRADOR = "1234";
+let MENU=[], orders=[], editId=null, ultimoCount=-1;
+initFB();
+function entrar(){ let p=document.getElementById('pin').value; if(p!==PIN_MOSTRADOR) return alert('PIN incorrecto'); document.getElementById('view-login').classList.add('hidden'); document.getElementById('view-main').classList.remove('hidden'); cargarTodo(); }
+function showSection(s){
+  ['pedidos','productos','ticket'].forEach(x=>{ document.getElementById('sec-'+x).classList.toggle('hidden', x!==s); document.getElementById('nav-'+x).classList.toggle('active', x===s); });
+  if(s==='productos') renderListaProd(); if(s==='pedidos') renderOrders();
+}
+function cardPedido(o,i){
+  return `<div class="order ${o.estado==='En preparación'?'prep':o.estado==='Terminado'?'done':''}"><div style="display:flex;justify-content:space-between"><b>Pedido #${o.num} — ${o.cliente}</b><span class="badge">${o.estado} • ${o.hora}</span></div><p style="margin:6px 0;color:#64748B;font-size:13px">Para llevar • Total: <b style="color:#B91C1C">${money(o.total)}</b></p>${(o.items||[]).map(it=>`<div class="item"><span><b>${it.qty} x</b> ${it.name}</span><span>${money(it.qty*it.price)}</span></div>`).join('')}<div class="rowbtn">${o.estado!=='En preparación'?`<button class="btn btn-dark btn-sm" onclick="cambiar(${i},'En preparación')">👨‍🍳 Preparar</button>`:''}${o.estado!=='Terminado'?`<button class="btn btn-green btn-sm" onclick="cambiar(${i},'Terminado')">✅ Terminado</button>`:''}<button class="btn btn-gray btn-sm" onclick="reimprimir(${i})">🖨️ Ticket</button></div></div>`;
+}
+function renderOrders(){
+  let q=(document.getElementById('buscarPedido').value||'').toLowerCase();
+  let list=orders.filter(o=>!q || (''+o.num).includes(q) || (o.cliente||'').toLowerCase().includes(q));
+  document.getElementById('totalPed').textContent=orders.length;
+  document.getElementById('pend').textContent=orders.filter(o=>o.estado!=='Terminado').length;
+  document.getElementById('stNuevos').textContent=orders.filter(o=>o.estado==='Nuevo').length;
+  document.getElementById('stPrep').textContent=orders.filter(o=>o.estado==='En preparación').length;
+  document.getElementById('stDone').textContent=orders.filter(o=>o.estado==='Terminado').length;
+  document.getElementById('stVentas').textContent=money(orders.reduce((s,o)=>s+Number(o.total||0),0));
+  document.getElementById('cNuevos').textContent=orders.filter(o=>o.estado==='Nuevo').length;
+  document.getElementById('cPrep').textContent=orders.filter(o=>o.estado==='En preparación').length;
+  document.getElementById('cDone').textContent=orders.filter(o=>o.estado==='Terminado').length;
+  document.getElementById('noOrders').style.display=orders.length?'none':'block';
+  document.getElementById('colNuevo').innerHTML=list.filter(o=>o.estado==='Nuevo').map((o)=>cardPedido(o,orders.indexOf(o))).join('')||'<p style="color:#94A3B8;font-size:13px;text-align:center">Sin pedidos nuevos</p>';
+  document.getElementById('colPrep').innerHTML=list.filter(o=>o.estado==='En preparación').map((o)=>cardPedido(o,orders.indexOf(o))).join('')||'<p style="color:#94A3B8;font-size:13px;text-align:center">Nada en preparación</p>';
+  document.getElementById('colDone').innerHTML=list.filter(o=>o.estado==='Terminado').map((o)=>cardPedido(o,orders.indexOf(o))).join('')||'<p style="color:#94A3B8;font-size:13px;text-align:center">Nada terminado</p>';
+}
+function mostrarTicket(o){ document.getElementById('ticketBox').innerHTML=`<h2 style="margin:0">🍗 POLLO FRITO</h2><p>${o.fecha} - ${o.hora}</p><hr><p style="text-align:left"><b>Pedido #${o.num}</b><br>Cliente: ${o.cliente}</p><hr>${(o.items||[]).map(i=>`<div style="display:flex;justify-content:space-between;text-align:left"><span>${i.qty} x ${i.name}</span><b>${money(i.qty*i.price)}</b></div>`).join('')}<hr><div style="display:flex;justify-content:space-between"><b>TOTAL</b><b>${money(o.total)}</b></div><div style="font-weight:800;margin-top:6px">💵 SE PAGA EN MOSTRADOR</div><hr><p>¡Gracias!<br>STUDIO24 BY JOE RODRIGUEZ</p>`; }
+function reimprimir(i){ mostrarTicket(orders[i]); showSection('ticket'); }
+async function cambiar(i,e){ let o=orders[i]; o.estado=e; try{ if(db&&o._key) await db.ref('pollo/pedidos/'+o._key).update({estado:e}); else await fetch(FIREBASE_CONFIG.databaseURL+'/pollo/pedidos/'+o._key+'.json',{method:'PATCH',body:JSON.stringify({estado:e})}); }catch(err){ mostrarError('No se pudo actualizar el pedido: '+(err.message||err)); } renderOrders(); }
+async function limpiarTerminados(){ if(!confirm('¿Limpiar todos los pedidos terminados?')) return; for(let o of orders.filter(x=>x.estado==='Terminado')){ try{ if(o._key && db) await db.ref('pollo/pedidos/'+o._key).remove(); }catch(e){} } }
+async function guardarProducto(){
+  let nombre=document.getElementById('np_nombre').value.trim(); let precio=parseFloat(document.getElementById('np_precio').value);
+  if(!nombre||!precio||precio<=0) return alert('Pon nombre y precio válido');
+  let prod={id: editId||Date.now(), cat:document.getElementById('np_cat').value, name:nombre, desc:document.getElementById('np_desc').value.trim()||'', price:precio, emoji:document.getElementById('np_emoji').value};
+  if(editId){ let idx=MENU.findIndex(m=>m.id===editId); if(idx>=0) MENU[idx]=prod; } else MENU.push(prod);
+  try{
+    if(!db) initFB(); if(!db) throw new Error('SDK no inició');
+    await db.ref('pollo/menu').set(MENU);
+    limpiarFormProd(); renderListaProd(); mostrarOk('Producto guardado en Firebase ✅ Ya aparece en el cliente.'); return;
+  }catch(e1){
+    try{
+      let r=await fetch(FIREBASE_CONFIG.databaseURL+'/pollo/menu.json',{method:'PUT',body:JSON.stringify(MENU)});
+      if(!r.ok) throw new Error('Firebase respondió '+r.status);
+      limpiarFormProd(); renderListaProd(); mostrarOk('Producto guardado en Firebase por respaldo ✅'); return;
+    }catch(e2){
+      localStorage.setItem('pollo_menu_local', JSON.stringify(MENU)); renderListaProd();
+      let m=''+(e2.message||e2);
+      if(m.indexOf('PERMISSION')>=0||m.indexOf('403')>=0) m='PERMISO DENEGADO. En Firebase > Rules pon { ".read": true, ".write": true } y dale Publicar. El producto quedó solo en esta PC por mientras.';
+      mostrarError('No se pudo guardar en Firebase: '+m);
+    }
+  }
+}
+function limpiarFormProd(){ editId=null; ['np_nombre','np_precio','np_desc'].forEach(id=>document.getElementById(id).value=''); document.getElementById('np_cat').selectedIndex=0; }
+function editarProducto(id){ let m=MENU.find(x=>x.id===id); if(!m) return; editId=id; document.getElementById('np_nombre').value=m.name; document.getElementById('np_precio').value=m.price; document.getElementById('np_desc').value=m.desc||''; document.getElementById('np_emoji').value=m.emoji||'🍗'; document.getElementById('np_cat').value=m.cat; showSection('productos'); window.scrollTo({top:0,behavior:'smooth'}); }
+async function borrarProducto(id){ if(!confirm('¿Borrar este producto?')) return; MENU=MENU.filter(m=>m.id!==id); try{ if(db) await db.ref('pollo/menu').set(MENU); else await fetch(FIREBASE_CONFIG.databaseURL+'/pollo/menu.json',{method:'PUT',body:JSON.stringify(MENU)}); }catch(e){ localStorage.setItem('pollo_menu_local', JSON.stringify(MENU)); } renderListaProd(); }
+function renderListaProd(){
+  let q=(document.getElementById('buscarProd')?document.getElementById('buscarProd').value:'').toLowerCase();
+  document.getElementById('totalProd').textContent=MENU.length; document.getElementById('totalProdBadge').textContent=MENU.length;
+  let list=MENU.filter(m=>!q || m.name.toLowerCase().includes(q) || m.cat.toLowerCase().includes(q));
+  document.getElementById('listaProd').innerHTML=list.map(m=>`<tr><td><b>${m.emoji||'🍗'} ${m.name}</b><br><small style="color:#64748B">${m.desc||''}</small></td><td>${m.cat}</td><td><b style="color:#B91C1C">${money(m.price)}</b></td><td style="text-align:right"><button class="btn btn-dark btn-sm" onclick="editarProducto(${m.id})">✏️ Editar</button> <button class="btn btn-gray btn-sm" onclick="borrarProducto(${m.id})">🗑️ Borrar</button></td></tr>`).join('')||'<tr><td colspan="4" style="text-align:center;color:#94A3B8">Sin productos.</td></tr>';
+}
+function descargarTicket(){ let html=document.getElementById('ticketBox').innerHTML; let full='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Ticket</title><style>body{margin:0;font-family:monospace}.ticket{max-width:340px;margin:auto;padding:18px;text-align:center}hr{border-top:1px dashed #000}</style></head><body><div class="ticket">'+html+'</div></body></html>'; let blob=new Blob([full],{type:'text/html'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ticket-pollo-frito.html'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }
+function cargarTodo(){
+  try{ let loc=JSON.parse(localStorage.getItem('pollo_menu_local')||'[]'); if(loc.length && !MENU.length){ MENU=loc; renderListaProd(); } }catch(e){}
+  if(!db){ initFB(); if(!db) return; }
+  db.ref('pollo/menu').on('value', s=>{ let v=s.val(); if(v){ MENU=Array.isArray(v)?v:(v?Object.values(v):[]); localStorage.setItem('pollo_menu_local', JSON.stringify(MENU)); renderListaProd(); } }, e=>{ mostrarError('Firebase bloquea leer productos: '+(e.message||e)+'. Revisa Rules.'); });
+  db.ref('pollo/pedidos').on('value', s=>{ let v=s.val(); orders=v?Object.entries(v).map(([k,val])=>({...val,_key:k})):[]; orders.sort((a,b)=>(b.num||0)-(a.num||0)); if(ultimoCount>=0 && orders.length>ultimoCount) sonido(); ultimoCount=orders.length; renderOrders(); }, e=>{ mostrarError('Firebase bloquea leer pedidos: '+(e.message||e)); });
+}
+setInterval(()=>{let d=new Date(); document.getElementById('clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' • '+d.toLocaleDateString();},1000);
+</script></body></html>
