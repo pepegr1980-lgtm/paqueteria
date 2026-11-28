@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POLLO FRITO - Cliente</title><script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=C3aLkLjQmLQq2n1L06EYnitlgwIeHTVLSkAJNgzGKMBh7EynP-QtwWTaeIZKxvx_bZqnisrskCKCgQkGVQVQi2_dlpR7X3QUTpw9Et1PFt-c_Vq5G513zwPiwxXAvPi5rhr7eeOEGcddhVyXP5Sc0vEHjZnhK0VReIuy-mGof0N93g80MbyniOJUwe8gKvqCI9sP0Yi6jFopQF9j45h3JkGgMCMwPeXZKqStJfbf0_10DdSBSzw9_KM6aaoX2TS4P0P_zBi0fjyS-AQCiEVWU_n3gYRGmjUlqE4uwaPFNtI" charset="UTF-8"></script><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#FFF7ED;color:#1c1917}
+header{background:#B91C1C;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:19px}header p{margin:2px 0 0;font-size:12px;opacity:.9}
+.wrap{padding:14px;max-width:430px;margin:auto}
+.cats{display:flex;gap:8px;overflow:auto;padding-bottom:8px}.cats button{white-space:nowrap;padding:10px 14px;border:1px solid #ddd;background:#fff;border-radius:999px;font-weight:700;cursor:pointer}.cats button.active{background:#111;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card .img{height:110px;display:flex;align-items:center;justify-content:center;font-size:54px;background:#FEF3C7}
+.card b{display:block;padding:10px 12px 0}.card p{margin:4px 12px;color:#666;font-size:13px;min-height:32px}.price{padding:0 12px;font-weight:900;font-size:18px;color:#B91C1C}
+.qty{display:flex;align-items:center;gap:8px;padding:10px 12px 12px}.qty button{width:36px;height:36px;border-radius:50%;border:0;background:#111;color:#fff;font-size:20px;cursor:pointer}.qty span{font-weight:800}
+.cart{background:#fff;border-radius:16px;padding:14px;margin-top:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:15px}
+.btn{width:100%;padding:15px;border:0;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer}
+.btn-red{background:#B91C1C;color:#fff}.btn-dark{background:#111;color:#fff}.btn-green{background:#15803D;color:#fff}
+.item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee}
+.order{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);border-left:8px solid #F59E0B}
+.order.prep{border-color:#2563EB}.order.done{border-color:#16A34A;opacity:.75}
+.badge{display:inline-block;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#FEF3C7}
+.hidden{display:none}.ticket{max-width:320px;margin:auto;background:#fff;padding:16px;font-family:monospace;text-align:center}.ticket hr{border-top:1px dashed #000}
+@media print{body{background:#fff}header,.footer,.no-print{display:none!important}.ticket{max-width:100%!important}}
+.footer{text-align:center;padding:14px;color:#888;font-size:12px}
+.cfg{background:#fff;border-radius:12px;padding:12px;margin-top:12px;font-size:13px}
+</style></head><body>
+<header><div><h1>🍗 POLLO FRITO</h1><p>Cliente • Solo Para Llevar</p></div><div style="text-align:right"><b id="clock"></b><br><small id="estadoFB">○</small></div></header>
+<div class="wrap">
+<div class="cats" id="cats"></div><div class="grid" id="menu"></div>
+<div class="cart"><h2 style="margin:0">🧾 Tu pedido</h2>
+<label>Nombre del cliente</label><input id="cliente" placeholder="Nombre del cliente">
+<div style="background:#FEF3C7;padding:12px;border-radius:10px;text-align:center;font-weight:900;margin:6px 0">🥡 SOLO PARA LLEVAR</div>
+<div id="cartItems"><p style="color:#888">Aún no hay productos.</p></div>
+<div class="item"><b>Total</b><b id="total" style="font-size:22px;color:#B91C1C">$0.00</b></div>
+<div style="background:#FEF3C7;padding:12px;border-radius:10px;text-align:center;font-weight:800;margin-top:10px">💵 SE PAGA EN MOSTRADOR</div>
+<button class="btn btn-red" onclick="enviarPedido()">✅ ENVIAR A MOSTRADOR</button>
+<div class="ticket" id="ticketBox" style="margin-top:14px"><p>Tu ticket aparece aquí al enviar el pedido.</p></div>
+<button class="btn btn-dark no-print" onclick="window.print()" style="margin-top:8px">🖨️ IMPRIMIR TICKET</button>
+</div>
+<div class="cfg"><b>⚙️ Conexión</b><br><span id="keyMask">API Key: ••••</span><br>
+<label style="font-size:12px">API Key (se oculta al guardar)</label><input id="in_api" type="password" placeholder="••••••••" autocomplete="off">
+<label style="font-size:12px">Database URL</label><input id="in_url" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com">
+<button class="btn btn-green" onclick="guardarConfigOculta()">💾 GUARDAR Y OCULTAR CLAVE</button>
+<p style="color:#666">La clave NUNCA se muestra completa en pantalla. Usa el MISMO link y la MISMA clave en cliente y mostrador.</p></div>
+</div><div class="footer">STUDIO24 BY JOE RODRIGUEZ • Cliente</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+let db=null;
+function initFB(){
+  try{
+    // Si la config guardada en este celular existe, usa esa. Si no, usa la del código.
+    let cfg = FIREBASE_CONFIG;
+    window.__CFG = cfg;
+    if(cfg && cfg.apiKey && cfg.apiKey!=="TU_API_KEY_AQUI" && cfg.databaseURL && cfg.databaseURL.indexOf("TU-PROYECTO")<0){
+      if(!firebase.apps.length) firebase.initializeApp(cfg);
+      db = firebase.database();
+      let st=document.getElementById('estadoFB'); if(st){ st.textContent="● Firebase conectado"; st.style.color="#4ADE80"; }
+      let mk=document.getElementById('keyMask'); if(mk) mk.textContent="API Key: "+mascara(cfg.apiKey);
+      return true;
+    }
+  }catch(e){}
+  let st=document.getElementById('estadoFB'); if(st){ st.textContent="○ Sin Firebase - configura abajo"; st.style.color="#fff"; }
+  let mk=document.getElementById('keyMask'); if(mk) mk.textContent="API Key: no configurada";
+  return false;
+}
+// Guardar config sin mostrar la clave en pantalla: se guarda codificada y solo se muestra ••••
+function guardarConfigOculta(){
+  let apiKey=document.getElementById('in_api').value.trim();
+  let url=document.getElementById('in_url').value.trim();
+  if(!apiKey||!url) return alert('Pega API Key y Database URL');
+  let cfg={...FIREBASE_CONFIG, apiKey:apiKey, databaseURL:url};
+  localStorage.setItem('pollo_fb_cfg', btoa(JSON.stringify(cfg)));
+  document.getElementById('in_api').value='';
+  alert('Guardado ✅ La clave quedó oculta, solo se ve ••••');
+  location.reload();
+}
+function money(n){return '$'+Number(n||0).toFixed(2)}
+function sonido(){try{let c=new (window.AudioContext||window.webkitAudioContext)();let o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;o.start();g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.6)}catch(e){}}
+</script>
+
+<script>
+
+// ===== CONFIG FIREBASE - NO SE MUESTRA EN PANTALLA =====
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyC4FVokHFRbbTc4rBifNyt5bvOX2CuzkWw",
+  authDomain: "calificaciones-9f753.firebaseapp.com",
+  databaseURL: "https://calificaciones-9f753-default-rtdb.firebaseio.com",
+  projectId: "calificaciones-9f753",
+  storageBucket: "calificaciones-9f753.firebasestorage.app",
+  messagingSenderId: "907008005737",
+  appId: "1:907008005737:web:3069998b0bad883cc574f8"
+};
+const PIN_MOSTRADOR = "1234";
+// =======================================================
+function mascara(t){ if(!t||t.length<4) return "••••"; return "••••"+t.slice(-4); }
+
+let MENU=[], cart={}, cat='Todo';
+initFB();
+function renderCats(){ let cats=['Todo',...new Set(MENU.map(m=>m.cat))]; document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c===cat?'active':''}" onclick="cat='${c}';renderMenu();renderCats()">${c}</button>`).join(''); }
+function renderMenu(){ if(!MENU.length){document.getElementById('menu').innerHTML='<p style="color:#888;padding:20px;text-align:center;grid-column:1/-1">Sin productos.<br>El mostrador debe agregarlos.</p>';return;} document.getElementById('menu').innerHTML=MENU.filter(m=>cat==='Todo'||m.cat===cat).map(m=>`<div class="card"><div class="img">${m.emoji||'🍗'}</div><b>${m.name}</b><p>${m.desc||''}</p><div class="price">${money(m.price)}</div><div class="qty"><button onclick="add(${m.id},-1)">−</button><span id="q${m.id}">${cart[m.id]||0}</span><button onclick="add(${m.id},1)">+</button></div></div>`).join(''); }
+function add(id,d){ cart[id]=Math.max(0,(cart[id]||0)+d); if(!cart[id]) delete cart[id]; let el=document.getElementById('q'+id); if(el) el.textContent=cart[id]||0; renderCart(); }
+function renderCart(){ let h='',sub=0; for(let id in cart){let m=MENU.find(x=>x.id==id); if(!m) continue; let t=m.price*cart[id]; sub+=t; h+=`<div class="item"><span>${cart[id]} x ${m.name}</span><b>${money(t)}</b></div>`;} document.getElementById('cartItems').innerHTML=h||'<p style="color:#888">Aún no hay productos.</p>'; document.getElementById('total').textContent=money(sub); return sub; }
+function mostrarTicket(o){ document.getElementById('ticketBox').innerHTML=`<h2 style="margin:0">🍗 POLLO FRITO</h2><p>${o.fecha} - ${o.hora}</p><hr><p style="text-align:left"><b>Pedido #${o.num}</b><br>Cliente: ${o.cliente}<br>Tipo: Para llevar</p><hr>${o.items.map(i=>`<div style="display:flex;justify-content:space-between;text-align:left"><span>${i.qty} x ${i.name}</span><b>${money(i.qty*i.price)}</b></div>`).join('')}<hr><div style="display:flex;justify-content:space-between"><b>TOTAL</b><b>${money(o.total)}</b></div><div style="font-weight:800;margin-top:6px">💵 SE PAGA EN MOSTRADOR</div><hr><p>¡Gracias!<br>STUDIO24 BY JOE RODRIGUEZ</p>`; }
+async function enviarPedido(){
+  let items=Object.keys(cart).map(id=>{let m=MENU.find(x=>x.id==id); return {name:m.name,qty:cart[id],price:m.price};}).filter(Boolean);
+  if(!items.length) return alert('Agrega al menos un producto');
+  if(!db) return alert('Primero configura Firebase abajo (API Key + Database URL)');
+  let total=renderCart();
+  let snap=await db.ref('pollo/pedidos').once('value'); let lista=snap.val()?Object.values(snap.val()):[];
+  let num=lista.length?Math.max(...lista.map(o=>o.num||0))+1:1;
+  let o={num,cliente:document.getElementById('cliente').value||'Cliente en mostrador',tipo:'Para llevar',items,total,hora:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),fecha:new Date().toLocaleDateString(),estado:'Nuevo',creado:Date.now()};
+  await db.ref('pollo/pedidos').push(o);
+  cart={}; renderMenu(); renderCart(); document.getElementById('cliente').value=''; mostrarTicket(o); alert('Pedido #'+num+' enviado a mostrador ✅');
+}
+function cargarMenu(){
+  if(!db) return;
+  db.ref('pollo/menu').on('value', s=>{ let v=s.val(); MENU = Array.isArray(v)?v : (v?Object.values(v):[]); renderCats(); renderMenu(); });
+}
+cargarMenu();
+setInterval(()=>{let d=new Date(); document.getElementById('clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});},1000);
+</script></body></html>
