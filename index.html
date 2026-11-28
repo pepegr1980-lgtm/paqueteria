@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POLLO FRITO - Para Llevar</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=q47UGHn37cMNPQZ8Ii5eXiaGz4h50jcAuGFHggx6gf5gjjc_kxOL0n69j36Ljt_Qff2n96PdbWeZvJCa7S0t0VMIiq3-MsnFiYiT-AeXdkqZfjTiZDyz8WaRUeJ1V8BXDKcKMQi1njxRsRzgaf8xTisrskxZLGBxBGj3sDo-z-50vBeGUC0fnKLYU0PPGOfeDxNJ7tw27Bp02USFXu_TNvmLxCv7BCncxigC6dUH0h8kzptGblXxFCGofkpUhF1__2tUnlCkOftMXabHaDnhTnwAQqjmtj9WmhjBAeKLC_k" charset="UTF-8"></script><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#FFF7ED;color:#1c1917}
+header{background:#B91C1C;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:12px;opacity:.9}
+.tabs{display:flex;gap:8px;padding:12px;background:#fff;border-bottom:1px solid #eee;position:sticky;top:58px;z-index:9}
+.tabs button{flex:1;padding:10px 4px;font-size:13px;border:0;border-radius:12px;font-weight:800;cursor:pointer;background:#FEE2E2}
+.tabs button.active{background:#B91C1C;color:#fff}
+.wrap{padding:14px;max-width:430px;margin:auto}
+.cats{display:flex;gap:8px;overflow:auto;padding-bottom:8px}.cats button{white-space:nowrap;padding:10px 14px;border:1px solid #ddd;background:#fff;border-radius:999px;font-weight:700;cursor:pointer}.cats button.active{background:#111;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:430px){.grid{grid-template-columns:repeat(2,1fr)}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card .img{height:110px;display:flex;align-items:center;justify-content:center;font-size:54px;background:#FEF3C7}
+.card b{display:block;padding:10px 12px 0}.card p{margin:4px 12px;color:#666;font-size:13px;min-height:32px}.price{padding:0 12px;font-weight:900;font-size:18px;color:#B91C1C}
+.qty{display:flex;align-items:center;gap:8px;padding:10px 12px 12px}.qty button{width:36px;height:36px;border-radius:50%;border:0;background:#111;color:#fff;font-size:20px;cursor:pointer}.qty span{font-weight:800}
+.cart{background:#fff;border-radius:16px;padding:14px;margin-top:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{width:100%;padding:15px;border:0;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer}
+.btn-red{background:#B91C1C;color:#fff}.btn-dark{background:#111;color:#fff}.btn-green{background:#15803D;color:#fff}
+.item{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #eee}
+.order{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);border-left:8px solid #F59E0B}
+.order.prep{border-color:#2563EB}.order.done{border-color:#16A34A;opacity:.75}
+.badge{display:inline-block;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#FEF3C7}
+.hidden{display:none}
+.ticket{max-width:320px;margin:auto;background:#fff;padding:16px;font-family:monospace;text-align:center}
+.ticket hr{border-top:1px dashed #000}
+@media print{body{background:#fff}header,.tabs,.footer,#view-pedido,#view-mostrador,#view-productos,#view-ticket>button{display:none!important}#view-ticket{display:block!important}.print-area{display:block!important;position:static!important;width:100%!important}.ticket{max-width:100%!important;box-shadow:none!important}}
+#printOverlay{position:fixed;inset:0;background:#fff;z-index:9999;padding:16px;overflow:auto;display:none}#printOverlay.show{display:block}
+.footer{text-align:center;padding:14px;color:#888;font-size:12px}
+</style></head><body>
+<header><div><h1>🍗 POLLO FRITO</h1><p>Solo Para Llevar • Mostrador • Ticket</p></div><div style="text-align:right"><b id="clock"></b><br><small id="hoy"></small></div></header>
+<div class="tabs"><button id="tPedido" class="active" onclick="show('pedido')">🛒 PEDIDO</button><button id="tMostrador" onclick="show('mostrador')">👨‍🍳 MOSTRADOR <span id="pend"></span></button><button id="tTicket" onclick="show('ticket')">🧾 TICKET</button><button id="tProductos" onclick="show('productos')">📦 PRODUCTOS</button></div>
+
+<div class="wrap" id="view-pedido">
+<div class="cats" id="cats"></div>
+<div class="grid" id="menu"></div>
+<div class="cart">
+<h2 style="margin:0">🧾 Tu pedido</h2>
+<label>Nombre del cliente</label><input id="cliente" placeholder="Nombre del cliente">
+<div style="background:#FEF3C7;padding:12px;border-radius:10px;text-align:center;font-weight:900;margin:6px 0">🥡 SOLO PARA LLEVAR</div>
+<div id="cartItems"><p style="color:#888">Aún no hay productos. Toca + para agregar.</p></div>
+
+<div class="item"><b>Total</b><b id="total" style="font-size:22px;color:#B91C1C">$0.00</b></div>
+<div style="background:#FEF3C7;padding:12px;border-radius:10px;text-align:center;font-weight:800;margin-top:10px">💵 SE PAGA EN MOSTRADOR</div>
+<button class="btn btn-red" onclick="enviarPedido()">✅ ENVIAR A MOSTRADOR + IMPRIMIR TICKET</button>
+<p style="text-align:center;color:#666;font-size:13px">El pedido aparece al instante en Mostrador / Cocina en este mismo equipo.</p>
+</div></div>
+
+<div class="wrap hidden" id="view-mostrador">
+<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn btn-dark" style="flex:1" onclick="sonido(true)">🔔 Probar sonido</button><button class="btn" style="flex:1;background:#FEF3C7" onclick="limpiarTerminados()">🧹 Limpiar terminados</button></div>
+<div id="orders"></div>
+<p id="noOrders" style="text-align:center;color:#888;padding:30px">Sin pedidos por el momento.<br>Los nuevos pedidos aparecerán aquí.</p>
+</div>
+
+<div class="wrap hidden" id="view-ticket">
+<div class="print-area"><div class="ticket" id="ticketBox"><p>Sin ticket todavía.<br>Haz un pedido para generar el ticket.</p></div></div>
+<button class="btn btn-dark" onclick="imprimirTicket()" style="margin-top:12px">🖨️ IMPRIMIR TICKET</button>
+<button class="btn btn-green" onclick="show('pedido')" style="margin-top:8px">➕ Nuevo pedido</button>
+</div>
+
+
+<div class="wrap hidden" id="view-productos">
+<div class="cart">
+<h2 style="margin:0">📦 Agregar / Editar producto</h2>
+<label>Nombre del producto *</label><input id="np_nombre" placeholder="Nombre del producto">
+<label>Categoría *</label><select id="np_cat"><option>Pollo Frito</option><option>Tiras</option><option>Sopa</option><option>Fría</option><option>Ensalada</option><option>Otro</option></select>
+<label>Precio $ *</label><input id="np_precio" type="number" inputmode="decimal" placeholder="0">
+<label>Descripción</label><input id="np_desc" placeholder="Descripción (opcional)">
+<label>Emoji / Ícono</label><select id="np_emoji"><option>🍗</option><option>🍟</option><option>🍲</option><option>🥗</option><option>🥤</option><option>💧</option><option>🌶️</option><option>🍖</option><option>⭐</option></select>
+<button class="btn btn-green" onclick="guardarProducto()">💾 GUARDAR PRODUCTO</button>
+<button class="btn" style="background:#eee;margin-top:8px" onclick="limpiarFormProd()">🧹 Limpiar formulario</button>
+<p style="text-align:center;color:#666;font-size:13px">Queda guardado en este equipo y aparece al instante en el menú de pedidos.</p>
+</div>
+<div class="cart"><h2 style="margin:0">📋 Productos actuales (<span id="totalProd">0</span>)</h2><div id="listaProd"></div></div>
+</div>
+
+<div id="printOverlay">
+<div style="max-width:430px;margin:auto">
+<div style="background:#FEF3C7;padding:12px;border-radius:10px;text-align:center;font-weight:800">👀 ESTE ES TU TICKET — Si no abre la impresión, usa los botones de abajo</div>
+<div id="overlayTicket" style="margin:14px 0"></div>
+<button class="btn btn-red" onclick="imprimirTicket(true)">🖨️ INTENTAR IMPRIMIR OTRA VEZ</button>
+<button class="btn btn-dark" style="margin-top:8px" onclick="descargarTicket()">⬇️ DESCARGAR TICKET (HTML)</button>
+<button class="btn" style="background:#eee;margin-top:8px" onclick="document.getElementById('printOverlay').classList.remove('show')">⬅️ VOLVER</button>
+<p style="text-align:center;color:#666;font-size:13px">Tip: abre este archivo desde <b>Archivos / Descargas</b>, no desde WhatsApp, para que el botón de imprimir sí abra la impresora.</p>
+</div></div>
+<div class="footer">STUDIO24 BY JOE RODRIGUEZ • Funciona sin internet • Guardado en este equipo</div>
+<script>
+let MENU_BASE=[];
+let MENU = JSON.parse(localStorage.getItem('pollo_menu_v2')||'null') || MENU_BASE.slice();
+function saveMenu(){localStorage.setItem('pollo_menu_v2', JSON.stringify(MENU))}
+let cat='Todo', cart={}, orders=JSON.parse(localStorage.getItem('pollo_orders')||'[]');
+let lastId=localStorage.getItem('pollo_last')||'';
+function save(){localStorage.setItem('pollo_orders',JSON.stringify(orders))}
+function money(n){return '$'+n.toFixed(2)}
+function renderCats(){let cats=['Todo',...new Set(MENU.map(m=>m.cat))];document.getElementById('cats').innerHTML=cats.map(c=>`<button class="${c===cat?'active':''}" onclick="cat='${c}';renderMenu();renderCats()">${c}</button>`).join('')}
+function renderMenu(){if(!MENU.length){document.getElementById('menu').innerHTML='<p style="color:#888;padding:20px;text-align:center;grid-column:1/-1">Sin productos.<br>Ve a PRODUCTOS y agrega los tuyos.</p>';return}document.getElementById('menu').innerHTML=MENU.filter(m=>cat==='Todo'||m.cat===cat).map(m=>`<div class="card"><div class="img">${m.emoji}</div><b>${m.name}</b><p>${m.desc||''}</p><div class="price">${money(m.price)}</div><div class="qty"><button onclick="add(${m.id},-1)">−</button><span id="q${m.id}">${cart[m.id]||0}</span><button onclick="add(${m.id},1)">+</button></div></div>`).join('')}
+function add(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];let el=document.getElementById('q'+id);if(el)el.textContent=cart[id]||0;renderCart()}
+function renderCart(){let h='',sub=0;for(let id in cart){let m=MENU.find(x=>x.id==id);let t=m.price*cart[id];sub+=t;h+=`<div class="item"><span>${cart[id]} x ${m.name}</span><b>${money(t)}</b></div>`}
+document.getElementById('cartItems').innerHTML=h||'<p style="color:#888">Aún no hay productos.</p>';
+let total=sub;
+document.getElementById('total').textContent=money(total);return {sub,total,pago:0}}
+function enviarPedido(){let items=Object.keys(cart).map(id=>{let m=MENU.find(x=>x.id==id);return {name:m.name,qty:cart[id],price:m.price}});if(!items.length)return alert('Agrega al menos un producto');
+let {total}=renderCart();let num=orders.length?Math.max(...orders.map(o=>o.num))+1:1;
+let o={num,cliente:document.getElementById('cliente').value||'Cliente en mostrador',tipo:'Para llevar',items,total,pago:0,cambio:0,hora:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),fecha:new Date().toLocaleDateString(),estado:'Nuevo'};
+orders.unshift(o);save();cart={};renderMenu();renderCart();document.getElementById('cliente').value='';
+mostrarTicket(o);sonido();show('ticket');renderOrders()}
+function mostrarTicket(o){document.getElementById('ticketBox').innerHTML=`<h2 style="margin:0">🍗 POLLO FRITO</h2><p style="margin:4px">Ticket de Compra<br>${o.fecha} - ${o.hora}</p><hr><p style="text-align:left"><b>Pedido #${o.num}</b><br>Cliente: ${o.cliente}<br>Tipo: ${o.tipo}</p><hr>${o.items.map(i=>`<div style="display:flex;justify-content:space-between;text-align:left"><span>${i.qty} x ${i.name}</span><b>${money(i.qty*i.price)}</b></div>`).join('')}<hr><div style="display:flex;justify-content:space-between"><b>TOTAL</b><b>${money(o.total)}</b></div><div style="text-align:center;font-weight:800;margin-top:6px">💵 SE PAGA EN MOSTRADOR</div><hr><p>¡Gracias por su compra!<br>STUDIO24 BY JOE RODRIGUEZ</p>`}
+function show(v){['pedido','mostrador','ticket','productos'].forEach(x=>{document.getElementById('view-'+x).classList.toggle('hidden',x!==v);document.getElementById('t'+x[0].toUpperCase()+x.slice(1)).classList.toggle('active',x===v)});if(v==='mostrador')renderOrders();if(v==='productos')renderListaProd()}
+function renderOrders(){let pend=orders.filter(o=>o.estado!=='Terminado').length;document.getElementById('pend').textContent=pend?`(${pend})`:'';document.getElementById('noOrders').style.display=orders.length?'none':'block';
+document.getElementById('orders').innerHTML=orders.map((o,i)=>`<div class="order ${o.estado==='En preparación'?'prep':o.estado==='Terminado'?'done':''}"><div style="display:flex;justify-content:space-between"><h3 style="margin:0">Pedido #${o.num} - ${o.cliente}</h3><span class="badge">${o.estado} • ${o.hora}</span></div><p style="margin:6px 0;color:#666">${o.tipo} • Total: <b style="color:#B91C1C">${money(o.total)}</b></p>${o.items.map(it=>`<div class="item"><span><b style="font-size:18px">${it.qty} x</b> ${it.name}</span><span>${money(it.qty*it.price)}</span></div>`).join('')}<div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-dark" style="flex:1" onclick="cambiar(${i},'En preparación')">👨‍🍳 Preparar</button><button class="btn btn-green" style="flex:1" onclick="cambiar(${i},'Terminado')">✅ Terminado</button><button class="btn" style="background:#FEE2E2" onclick="reimprimir(${i})">🖨️ Ticket</button></div></div>`).join('')}
+function cambiar(i,e){orders[i].estado=e;save();renderOrders()}
+function reimprimir(i){mostrarTicket(orders[i]);show('ticket');setTimeout(()=>imprimirTicket(),400)}
+function limpiarTerminados(){orders=orders.filter(o=>o.estado!=='Terminado');save();renderOrders()}
+
+let editId=null;
+function guardarProducto(){
+ let nombre=document.getElementById('np_nombre').value.trim();
+ let precio=parseFloat(document.getElementById('np_precio').value);
+ if(!nombre||!precio||precio<=0) return alert('Pon nombre y precio válido');
+ let prod={id: editId||Date.now(), cat:document.getElementById('np_cat').value, name:nombre, desc:document.getElementById('np_desc').value.trim()||'', price:precio, emoji:document.getElementById('np_emoji').value};
+ if(editId){ let i=MENU.findIndex(m=>m.id===editId); if(i>=0) MENU[i]=prod; } else MENU.push(prod);
+ saveMenu(); limpiarFormProd(); renderCats(); renderMenu(); renderListaProd();
+ alert('Producto guardado ✅');
+}
+function limpiarFormProd(){ editId=null; ['np_nombre','np_precio','np_desc'].forEach(id=>document.getElementById(id).value=''); document.getElementById('np_cat').selectedIndex=0; document.getElementById('np_emoji').selectedIndex=0; }
+function editarProducto(id){ let m=MENU.find(x=>x.id===id); if(!m) return; editId=id;
+ document.getElementById('np_nombre').value=m.name; document.getElementById('np_precio').value=m.price; document.getElementById('np_desc').value=m.desc; document.getElementById('np_emoji').value=m.emoji;
+ let sel=document.getElementById('np_cat'); if([...sel.options].some(o=>o.value===m.cat)) sel.value=m.cat; else sel.value='Otro';
+ window.scrollTo({top:0,behavior:'smooth'}); }
+function borrarProducto(id){ if(!confirm('¿Borrar este producto?')) return; MENU=MENU.filter(m=>m.id!==id); delete cart[id]; saveMenu(); renderCats(); renderMenu(); renderCart(); renderListaProd(); }
+function renderListaProd(){
+ document.getElementById('totalProd').textContent=MENU.length;
+ document.getElementById('listaProd').innerHTML = MENU.map(m=>`<div class="item"><span>${m.emoji} <b>${m.name}</b><br><small style="color:#666">${m.cat} • ${m.desc}</small></span><span style="text-align:right"><b style="color:#B91C1C">${money(m.price)}</b><br><button onclick="editarProducto(${m.id})" style="padding:6px 10px;border:0;border-radius:8px;background:#111;color:#fff;margin-top:4px">✏️ Editar</button> <button onclick="borrarProducto(${m.id})" style="padding:6px 10px;border:0;border-radius:8px;background:#FEE2E2;margin-top:4px">🗑️ Borrar</button></span></div>`).join('') || '<p style="color:#888">Sin productos.</p>';
+}
+
+function imprimirTicket(forzar){
+  var html=document.getElementById('ticketBox').innerHTML;
+  if(!html || html.indexOf('Sin ticket')>=0) return alert('Primero haz un pedido para generar el ticket');
+  // Siempre mostrar el ticket en grande primero, así sí se ve aunque el navegador bloquee la impresión
+  document.getElementById('overlayTicket').innerHTML=html;
+  document.getElementById('printOverlay').classList.add('show');
+  try{
+    var w=window.open('','_blank');
+    if(!w){ return; } // si bloquea el popup, ya quedó el overlay visible
+    w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ticket</title><style>body{margin:0;font-family:monospace} .ticket{max-width:320px;margin:auto;padding:16px;text-align:center} hr{border-top:1px dashed #000}</style></head><body><div class="ticket">'+html+'</div><script>window.onload=function(){setTimeout(function(){window.print();},300)}<\/script></body></html>');
+    w.document.close();
+  }catch(e){ /* queda el overlay visible */ }
+}
+function descargarTicket(){
+  var html=document.getElementById('ticketBox').innerHTML;
+  var full='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Ticket</title><style>body{margin:0;font-family:monospace}.ticket{max-width:320px;margin:auto;padding:16px;text-align:center}hr{border-top:1px dashed #000}</style></head><body><div class="ticket">'+html+'</div></body></html>';
+  var blob=new Blob([full],{type:'text/html'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ticket-pollo-frito.html'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function sonido(){try{let c=new (window.AudioContext||window.webkitAudioContext)();let o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;o.start();g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+0.6)}catch(e){}}
+setInterval(()=>{let d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});document.getElementById('hoy').textContent=d.toLocaleDateString()},1000);
+renderCats();renderMenu();renderCart();renderOrders();renderListaProd();
+if(orders[0])mostrarTicket(orders[0]);
+</script></body></html>
